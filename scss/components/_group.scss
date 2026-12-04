@@ -1,9 +1,10 @@
 @use "../settings" as *;
+@use "../tools" as *;
 
 @mixin group {
   // Only a group of controls joins into one bar; checkbox groups, tree and menu groups keep their layout.
   // :where keeps the specificity of a bare [role="group"]
-  :is([role="group"]:where(:has(> :is(button, select, [role="button"], input:not([type="checkbox"], [type="radio"])))), [role="search"]) {
+  :is(#{sel(group)}:where(:has(> :is(button, select, #{sel(button)}, input:not([type="checkbox"], [type="radio"])))), #{sel(search)}) {
     --group-border-radius: var(--#{$prefix}border-radius);
 
     display: inline-flex;
@@ -50,7 +51,7 @@
     }
   }
 
-  form[role="search"] {
+  form#{sel(search)} {
     --group-border-radius: #{$border-radius-pill};
 
     flex-flow: row;

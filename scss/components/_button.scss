@@ -6,7 +6,7 @@
 // Headless UI states
 $hovered: "[data-hovered], [data-hover]";
 $focused: "[data-focused], [data-focus]";
-$pressed: ":active, [data-pressed], [data-active], [aria-pressed=\"true\"]";
+$pressed: ":active, [data-pressed], [data-active], #{sel(pressed)}";
 
 // region button-base
 
@@ -225,12 +225,14 @@ $pressed: ":active, [data-pressed], [data-active], [aria-pressed=\"true\"]";
 /////////////////////////////////////////////////
 
 @mixin buttons {
-  :is(button, [type="submit"], [type="reset"], [type="button"], [role="button"]) {
+  :is(button, [type="submit"], [type="reset"], [type="button"], #{sel(button)}) {
     // Set base styles
     @extend %button-base;
 
-    &:where([aria-label], [aria-labelledby]):where(:empty, :has(> :is(#{$icon-elements}))) {
-      @extend %button-icon;
+    @if sel(labelled) {
+      &:where(#{sel(labelled)}):where(:empty, :has(> :is(#{$icon-elements}))) {
+        @extend %button-icon;
+      }
     }
 
     @if $enable-ripple {

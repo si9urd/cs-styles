@@ -1,7 +1,8 @@
 @use "../settings" as *;
+@use "../tools" as *;
 
 // Square toolbar: no rounded corners on its controls; after button/inputs so the tie in specificity is won by order
-[role="toolbar"] {
+#{sel(toolbar)} {
   --toolbar-height: calc(#{$btn-height} + #{$border-width});
   --#{$prefix}gap: 0;
 
@@ -10,7 +11,7 @@
   border: $border-width solid var(--#{$prefix}outline-variant);
   border-radius: $border-radius;
 
-  &[aria-orientation="vertical"] {
+  &#{sel(vertical)} {
     flex-direction: column;
   }
 
@@ -19,7 +20,7 @@
   }
 
   // A popup menu inside keeps its own size and corners; before the corner rules, which win the tie by order
-  :not([role="menu"], [role="menu"] *) {
+  :not(#{sel(menu)}, #{sel(menu)} *) {
     height: var(--toolbar-height);
     border-radius: 0;
   }
@@ -36,23 +37,23 @@
     border-end-end-radius: $border-radius;
   }
 
-  &:not([aria-orientation="vertical"]) > :first-child,
-  &:not([aria-orientation="vertical"]) > li:first-child > *,
-  &[aria-orientation="vertical"] > :last-child,
-  &[aria-orientation="vertical"] > li:last-child > * {
+  &:not(#{sel(vertical)}) > :first-child,
+  &:not(#{sel(vertical)}) > li:first-child > *,
+  &#{sel(vertical)} > :last-child,
+  &#{sel(vertical)} > li:last-child > * {
     border-end-start-radius: $border-radius;
   }
 
-  &:not([aria-orientation="vertical"]) > :last-child,
-  &:not([aria-orientation="vertical"]) > li:last-child > *,
-  &[aria-orientation="vertical"] > :first-child,
-  &[aria-orientation="vertical"] > li:first-child > * {
+  &:not(#{sel(vertical)}) > :last-child,
+  &:not(#{sel(vertical)}) > li:last-child > *,
+  &#{sel(vertical)} > :first-child,
+  &#{sel(vertical)} > li:first-child > * {
     border-start-end-radius: $border-radius;
   }
 
   // Fields keep their own width instead of the global 100%, which would squeeze the buttons;
   // the icon offset is computed for the global input height, so center it at the toolbar height
-  :is(input, select):not(:is([data-btn], button, [role="button"])) {
+  :is(input, select):not(:is([data-btn], button, #{sel(button)})) {
     width: auto;
     background-position-y: center;
   }

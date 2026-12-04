@@ -10,6 +10,9 @@
 // Prefix for CSS variables
 $prefix: "cs-" !default;
 
+// Roles and states in markup: `aria` (role/aria-* attributes) or `class` (classes, see tools/_selectors.scss)
+$markup: aria !default;
+
 ////////////////////////////////////////////////////////////////////////////////
 
 // Enable svg icons

@@ -9,8 +9,8 @@
 }
 
 @mixin link {
-  a:not([role="button"]),
-  [role="link"] {
+  a:not(#{sel(button)}),
+  #{sel(link)} {
     --link-color: var(--#{$prefix}primary);
     --link-underline-color: var(--link-color);
 
@@ -24,7 +24,7 @@
     transition-property: color, text-decoration-color;
 
     // [data-hovered] joins here instead of the `hover` mixin: one rule fewer
-    &:is([aria-current]:not([aria-current="false"]), :focus, [data-focused], [data-hovered], :active) {
+    &:is(#{sel(current)}, :focus, [data-focused], [data-hovered], :active) {
       @include link-active;
     }
 

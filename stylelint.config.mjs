@@ -28,6 +28,9 @@ export default {
     'scss/comment-no-empty': null,
 
     // clip нужен для sr-only: замены пока не дают того же поведения во всех браузерах
-    'property-no-deprecated': null
+    'property-no-deprecated': null,
+
+    // role/aria-* только через sel() из tools/_selectors.scss, иначе классовая сборка отстанет
+    'selector-attribute-name-disallowed-list': ['role', '/^aria-/']
   }
 }

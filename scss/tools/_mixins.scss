@@ -1,4 +1,5 @@
 @use "../settings" as *;
+@use "selectors" as *;
 
 /////////////////////
 /// Helpers
@@ -113,10 +114,10 @@ $icon-elements: "i, img, svg";
 
 /// Disabled states. `disabled="false"` is ignored only where it isn't native: `disabled` is boolean on form controls.
 /// Exclude with `:not(:where(#{$disabled}))`: :where keeps variant overrides in charge.
-$disabled: ":disabled, [disabled]:not([disabled=\"false\"]), [aria-disabled=\"true\"]";
+$disabled: ":disabled, [disabled]:not([disabled=\"false\"]), #{sel(disabled)}";
 
 /// Busy states: ARIA plus [data-pending] (headless UI libs).
-$busy: "[aria-busy=\"true\"], [data-pending]";
+$busy: "#{sel(busy)}, [data-pending]";
 
 @mixin disabled {
   &:is(#{$disabled}) {

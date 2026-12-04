@@ -2,7 +2,7 @@
 @use "../settings" as *;
 
 @mixin menu {
-  [role="menu"] {
+  #{sel(menu)} {
     display: inline-block;
     min-width: $menu-width;
     padding: $menu-padding-y 0;
@@ -13,7 +13,7 @@
     font-weight: $font-weight-normal;
     font-size: $menu-font-size;
 
-    & > :is(li, div):not([role="separator"]) {
+    & > :is(li, div):not(#{sel(separator)}) {
       // Set per row: a nested submenu must not inherit its parent row's state
       --mnu-layer: 0%;
       --mnu-icon-color: var(--#{$prefix}on-surface-variant);
@@ -51,7 +51,7 @@
 
       // Selected/checked/current item: brand tint on the row, ink stays on-surface for contrast.
       // An image layer, so hover/press background-color still stacks under it
-      &:is([aria-selected="true"], [aria-checked="true"], [aria-current]:not([aria-current="false"])) {
+      &:is(#{sel(selected)}, #{sel(checked)}, #{sel(current)}) {
         --mnu-icon-color: var(--#{$prefix}primary);
 
         background-image: linear-gradient(color-mix(in srgb, var(--#{$prefix}primary) #{$state-selected}, transparent) 0 0);
@@ -71,7 +71,7 @@
       }
 
       // Submenu trigger: aria-haspopup="menu" (or "true"), a right-pointing triangle
-      &[aria-haspopup]:not([aria-haspopup="false"])::after {
+      &#{sel(popup)}::after {
         width: 0;
         height: 0;
         margin: .2em 0 0;
@@ -89,7 +89,7 @@
 
     // Any item leads with an icon: labels line up in one column; with icons on every row it's a no-op
     &:has(> :is(li, div) > :is(#{$icon-elements}):first-child) {
-      & > :is(li, div):not([role="separator"]) {
+      & > :is(li, div):not(#{sel(separator)}) {
         padding-inline-start: $menu-icon-size + $menu-gap * 2;
 
         & > :is(#{$icon-elements}):first-child {
@@ -98,7 +98,7 @@
       }
     }
 
-    & > :is(hr, [role="separator"]) {
+    & > :is(hr, #{sel(separator)}) {
       width: 100%;
       height: $border-width;
       margin: $menu-divider-margin-y 0;
@@ -108,18 +108,18 @@
     }
   }
 
-  ul[role="menu"] {
+  ul#{sel(menu)} {
     list-style: none;
   }
 
   // Menu button (APG): a wrapper of a trigger followed by its menu, no class.
   // <button aria-haspopup="menu" aria-expanded aria-controls> + <ul role="menu" aria-labelledby>
-  :has(> button[aria-haspopup] + [role="menu"]) {
+  :has(> button#{sel(popup-trigger)} + #{sel(menu)}) {
     display: inline-block;
     position: relative;
   }
 
-  button[aria-haspopup] + [role="menu"] {
+  button#{sel(popup-trigger)} + #{sel(menu)} {
     z-index: 10;
     position: absolute;
     inset-block-start: calc(100% + .25rem);
@@ -136,7 +136,7 @@
   }
 
   // Closed: the trigger's aria-expanded is the single source of truth
-  button[aria-haspopup]:not([aria-expanded="true"]) + [role="menu"] {
+  button#{sel(popup-trigger)}:not(#{sel(expanded)}) + #{sel(menu)} {
     display: none;
   }
 }

@@ -72,7 +72,7 @@
       background-color: var(--sw-background-color);
 
       // Switch draws its thumb on ::before instead
-      &:not([role="switch"])::before {
+      &:not(#{sel(switch)})::before {
         position: absolute;
         top: calc(var(--sw-size) * .01);
         left: calc(var(--sw-size) * .25);
@@ -95,7 +95,7 @@
     }
   }
 
-  input[type="checkbox"][role="switch"] {
+  input[type="checkbox"]#{sel(switch)} {
     --sw-size: #{$switch-size};
     --sw-background-color: var(--#{$prefix}surface-container);
     // Thumb position is the state: on-surface-variant holds ≥ 3:1 on the track

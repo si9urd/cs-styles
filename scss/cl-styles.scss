@@ -1,0 +1,10 @@
+// Class build: roles and states as classes instead of role/aria-*, see tools/_selectors.scss
+@use "index" with (
+  $prefix: "cs-",
+  $markup: class,
+  $enable-icons: true,
+  $enable-forms: true,
+  $enable-menu: true,
+  $enable-autofill-fix: true,
+  $enable-landmarks: true,
+);

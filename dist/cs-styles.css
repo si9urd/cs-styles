@@ -249,17 +249,13 @@
   }
 
   :where(hr) {
-    color: var(--cs-outline-variant);
-    border: 0;
-    border-top: 1px solid;
+    border-top-style: solid;
+    display: block;
   }
 
-  :where(hr[aria-orientation="vertical"], header nav hr):not(header nav[popover]:popover-open hr) {
+  :where(hr[aria-orientation="vertical"], header nav hr) {
     vertical-align: middle;
-    background-color: currentColor;
-    border-top: 0;
-    align-self: center;
-    width: 1px;
+    border-top-style: none;
     height: 1.5rem;
     display: inline-block;
   }

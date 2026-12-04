@@ -1,0 +1,46 @@
+@use "sass:list";
+@use "sass:map";
+@use "../settings" as *;
+
+/// ARIA selector => class for the class build (`$markup: class`); null drops the rule there.
+/// The only place to write role/aria-* selectors: use `sel(key)` everywhere else.
+$_selectors: (
+  button: ('[role="button"]', ".#{$prefix}button"),
+  link: ('[role="link"]', ".#{$prefix}link"),
+  menu: ('[role="menu"]', ".#{$prefix}menu"),
+  toolbar: ('[role="toolbar"]', ".#{$prefix}toolbar"),
+  group: ('[role="group"]', ".#{$prefix}group"),
+  search: ('[role="search"]', ".#{$prefix}search"),
+  switch: ('[role="switch"]', ".#{$prefix}switch"),
+  separator: ('[role="separator"]', ".#{$prefix}separator"),
+  // A classed list is already reset by `:where(ul, ol):where([class])`
+  list: ('[role="list"]', null),
+  // Icon-only button: [data-btn~="icon"] covers it in the class build
+  labelled: ("[aria-label], [aria-labelledby]", null),
+  disabled: ('[aria-disabled="true"]', ".is-disabled"),
+  busy: ('[aria-busy="true"]', ".is-busy"),
+  pressed: ('[aria-pressed="true"]', ".is-pressed"),
+  selected: ('[aria-selected="true"]', ".is-selected"),
+  checked: ('[aria-checked="true"]', ".is-checked"),
+  current: ('[aria-current]:not([aria-current="false"])', ".is-current"),
+  expanded: ('[aria-expanded="true"]', ".is-open"),
+  popup: ('[aria-haspopup]:not([aria-haspopup="false"])', ".#{$prefix}has-popup"),
+  popup-trigger: ("[aria-haspopup]", ".#{$prefix}has-popup"),
+  invalid: ('[aria-invalid="true"]', ".is-invalid"),
+  valid: ('[aria-invalid="false"]', ".is-valid"),
+  vertical: ('[aria-orientation="vertical"]', ".is-vertical"),
+);
+
+@function sel($key) {
+  $pair: map.get($_selectors, $key);
+
+  @if not $pair {
+    @error "Unknown selector key `#{$key}`";
+  }
+
+  @if $markup == aria {
+    @return list.nth($pair, 1);
+  }
+
+  @return list.nth($pair, 2);
+}

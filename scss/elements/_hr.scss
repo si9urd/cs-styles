@@ -1,4 +1,5 @@
 @use "../settings" as *;
+@use "../tools" as *;
 
 %hr-base {
   width: 0;
@@ -25,7 +26,7 @@
     @extend %hr-horizontal;
   }
 
-  :where(hr[aria-orientation="vertical"], header nav hr) {
+  :where(hr#{sel(vertical)}, header nav hr) {
     @extend %hr-vertical;
   }
 }

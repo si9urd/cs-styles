@@ -109,12 +109,12 @@ $_controls: '[type="checkbox"], [type="radio"], [type="range"], [type="file"], [
 
 @mixin input-states {
   :is(input, textarea, select) {
-    &[aria-invalid="true"] {
+    &#{sel(invalid)} {
       --inp-accent: var(--#{$prefix}error);
       --inp-border-color: var(--inp-accent);
     }
 
-    &[aria-invalid="false"] {
+    &#{sel(valid)} {
       --inp-accent: var(--#{$prefix}success);
       --inp-border-color: var(--inp-accent);
     }
@@ -123,15 +123,15 @@ $_controls: '[type="checkbox"], [type="radio"], [type="range"], [type="file"], [
   // State icon at inline-end, text fields only: reserve room so text doesn't run under it;
   // select keeps its chevron there, checkbox/radio/range draw their own control
   :is(input:not(:where(#{$_controls}, [type="color"])), textarea) {
-    &:is([aria-invalid="true"], [aria-invalid="false"]) {
+    &:is(#{sel(invalid)}, #{sel(valid)}) {
       padding-inline-end: calc(var(--#{$prefix}gap) * 2 + #{$input-icon-size});
     }
 
-    &[aria-invalid="true"] {
+    &#{sel(invalid)} {
       background-image: var(--#{$prefix}icon-invalid);
     }
 
-    &[aria-invalid="false"] {
+    &#{sel(valid)} {
       background-image: var(--#{$prefix}icon-valid);
     }
   }

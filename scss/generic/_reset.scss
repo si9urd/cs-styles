@@ -1,5 +1,6 @@
 /// Reset styles
 @use "../settings" as *;
+@use "../tools" as *;
 
 ///////////////////////////////
 // Base reset
@@ -34,9 +35,15 @@
 ////////////////////////////
 
 @mixin reset-lists {
+  $role-list: "";
+
+  @if sel(list) {
+    $role-list: ":where(ul, ol)#{sel(list)},";
+  }
+
   // Remove default list styling for navigation and classed lists
   nav :where(ul, ol),
-  :where(ul, ol)[role="list"],
+  #{$role-list}
   :where(ul, ol):where([class]) {
     padding: 0;
     list-style: none;
