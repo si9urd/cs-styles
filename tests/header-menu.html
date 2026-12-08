@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CS-Styles · Test</title>
+    <link rel="stylesheet" href="../dist/cs-styles.css">
+    <style>
+        .h-stack {
+            display: flex;
+            align-items: center;
+            flex-direction: row;
+            justify-content: flex-start;
+            gap: 1rem;
+        }
+
+        .v-stack {
+            display: flex;
+            align-items: flex-start;
+            flex-direction: column;
+            justify-content: flex-start;
+            gap: 1rem;
+        }
+    </style>
+    <style>
+        #main-nav ul {
+            display: flex;
+            gap: 1rem;
+            list-style: none;
+            padding: 0;
+        }
+
+        @media (width < 48rem) {
+            #main-nav {
+                inset: 0 auto 0 0;
+                margin: 0;
+                width: min(18rem, 80vw);
+                height: 100%;
+                border: 0;
+                background: var(--cs-surface);
+            }
+
+            #main-nav ul {
+                flex-direction: column;
+            }
+
+            #main-nav::backdrop {
+                background: rgb(0 0 0 / 40%);
+            }
+        }
+
+        @media (width >= 48rem) {
+            [popovertarget="main-nav"] {
+                display: none;
+            }
+
+            /* обе кнопки */
+            #main-nav { /* отменяем UA-стили popover */
+                display: block;
+                position: static;
+                margin: 0;
+                border: 0;
+                padding: 0;
+                overflow: visible;
+                background: none;
+                color: inherit;
+            }
+        }
+
+    </style>
+    <script>
+      // Инициализация темы, до загрузки страницы
+      document.documentElement.dataset.theme =
+        localStorage.getItem('theme') ??
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+    </script>
+</head>
+<body>
+<header>
+    <button type="button" popovertarget="main-nav" aria-label="Меню">☰</button>
+    <nav id="main-nav" popover aria-label="Главное меню">
+        <button type="button" popovertarget="main-nav" popovertargetaction="hide" aria-label="Закрыть">✕</button>
+        <ul>
+            <li><a href="/">Главная</a></li>
+            <li><a href="/docs">Документация</a></li>
+        </ul>
+    </nav>
+</header>
+<main></main>
+<footer></footer>
+<script>
+  const toggles = document.querySelectorAll('[data-theme-toggle], [data-theme-switcher]')
+  toggles.forEach(toggle => {
+    toggle.addEventListener('click', toggleTheme)
+  })
+
+  // переключение темы
+  function toggleTheme () {
+    const newTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'
+    document.documentElement.dataset.theme = newTheme
+    localStorage.setItem('theme', newTheme)
+  }
+</script>
+</body>
+</html>

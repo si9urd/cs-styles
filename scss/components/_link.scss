@@ -9,8 +9,7 @@
 }
 
 @mixin link {
-  a:not([role="button"]),
-  [role="link"] {
+  :where(a, [role="link"]) {
     --link-color: var(--#{$prefix}primary);
     --link-underline-color: var(--link-color);
 

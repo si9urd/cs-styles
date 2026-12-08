@@ -63,6 +63,18 @@
   </section>
 
   <section>
+    <h2>Horizontal: &lt;menu role=toolbar&gt;</h2>
+    <div role="toolbar" aria-label="Форматирование">
+      <button type="button">Жирный</button>
+      <button type="button" aria-haspopup="menu" aria-expanded="false" popovertarget="font">Шрифт</button>
+      <div role="menu" id="font" popover aria-label="Шрифт">
+        <button type="button" role="menuitem">Serif</button>
+        <button type="button" role="menuitem">Sans</button>
+      </div>
+    </div>
+  </section>
+
+  <section>
     <h2>Vertical: aria-orientation="vertical"</h2>
     <div class="row">
       <div role="toolbar" aria-orientation="vertical" aria-label="Инструменты">

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CS-Styles · Test</title>
+    <link rel="stylesheet" href="../dist/cs-styles.css">
+    <style>
+        body {
+            padding: 2rem;
+        }
+        .h-stack {
+            display: flex;
+            align-items: center;
+            flex-direction: row;
+            justify-content: flex-start;
+            gap: 1rem;
+        }
+
+        .v-stack {
+            display: flex;
+            align-items: flex-start;
+            flex-direction: column;
+            justify-content: flex-start;
+            gap: 1rem;
+        }
+    </style>
+    <script>
+      // Инициализация темы, до загрузки страницы
+      document.documentElement.dataset.theme =
+        localStorage.getItem('theme') ??
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+    </script>
+</head>
+<body>
+<header class="container h-stack">
+    <div class="brand">
+        Мой бренд
+    </div>
+
+    <!-- Кнопка вызова мобильного меню -->
+    <button
+            type="button"
+            data-btn="icon"
+            popovertarget="main-nav"
+            popovertargetaction="toggle"
+            aria-label="Меню"
+            aria-controls="main-nav"
+            style="--icon: var(--cs-icon-menu);"
+    >
+        <i></i>
+    </button>
+
+    <div id="main-nav" class="h-stack">
+        <button
+                type="button"
+                data-btn="icon"
+                aria-label="Закрыть меню"
+                popovertarget="main-nav"
+                popovertargetaction="hide"
+                aria-controls="main-nav"
+                style="--icon: var(--cs-icon-close); align-self: end;"
+        ></button>
+
+        <!-- Навигация с поддержкой Popover API -->
+        <nav aria-label="Главное меню">
+            <ul class="h-stack">
+                <li><a role="button" data-btn="text" href="/opds">Каталог Флибуста</a></li>
+                <li><a role="button" data-btn="text" href="/settings" data-discover="true">Настройки</a></li>
+                <li><a role="button" data-btn="outlined" href="/add">Добавить книгу</a></li>
+            </ul>
+        </nav>
+        <hr>
+        <button type="button" aria-label="Переключить тему" data-theme-switcher="true"></button>
+    </div>
+</header>
+
+<main class="container">
+    <section class="v-stack">
+        <h2>Горизонтальный</h2>
+        <p>Абзац до разделителя.</p>
+        <hr>
+        <p>Абзац после разделителя.</p>
+    </section>
+
+    <section class="h-stack">
+        <h2>Вертикальный: в тексте</h2>
+        <p>Слева</p>
+        <hr aria-orientation="vertical">
+        <p>справа</p>
+    </section>
+
+    <section>
+        <h2>Toolbar</h2>
+        <div role="toolbar" aria-label="С вертикальным hr">
+            <button data-btn="text">Копировать</button>
+            <hr aria-orientation="vertical">
+            <button data-btn="text">Вставить</button>
+        </div>
+        <div role="toolbar" aria-orientation="vertical" aria-label="Вертикальный">
+            <button data-btn="text">Первый</button>
+            <hr>
+            <button data-btn="text">Второй</button>
+        </div>
+    </section>
+
+    <section>
+        <h2>Menu: hr и role="separator"</h2>
+        <ul role="menu" aria-label="Действия">
+            <li role="menuitem" tabindex="0">Копировать</li>
+            <hr>
+            <li role="menuitem" tabindex="-1">Вставить</li>
+            <li role="separator"></li>
+            <li role="menuitem" tabindex="-1">Удалить</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Popover</h2>
+        <button popovertarget="pop">Открыть popover</button>
+        <div id="pop" popover>
+            <p>До</p>
+            <hr>
+            <p>После</p>
+        </div>
+    </section>
+
+    <section>
+        <h2>Flex-контейнер</h2>
+        <div style="display: flex; align-items: center; gap: 1rem">
+            <span>Один</span>
+            <hr aria-orientation="vertical">
+            <span>Два</span>
+        </div>
+        <div style="display: flex; flex-direction: column">
+            <span>Три</span>
+            <hr>
+            <span>Четыре</span>
+        </div>
+    </section>
+</main>
+
+<footer></footer>
+<script>
+  const toggles = document.querySelectorAll('[data-theme-toggle], [data-theme-switcher]')
+  toggles.forEach(toggle => {
+    toggle.addEventListener('click', toggleTheme)
+  })
+
+  // переключение темы
+  function toggleTheme () {
+    const newTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'
+    document.documentElement.dataset.theme = newTheme
+    localStorage.setItem('theme', newTheme)
+  }
+</script>
+</body>
+</html>

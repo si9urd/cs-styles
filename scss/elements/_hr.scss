@@ -1,32 +1,28 @@
 @use "../settings" as *;
 
-%hr-base {
-  width: 0;
+$border-width: 1px;
+
+@mixin separator-horizontal {
+  border: 0 solid var(--#{$prefix}outline-variant);
+  border-top-width: $border-width;
+  width: 100%;
   height: 0;
-  border-width: $border-width;
-  border-color: var(--#{$prefix}outline-variant);
-  border-style: none;
 }
 
-%hr-horizontal {
-  display: block;
-  border-top-style: solid;
-}
-
-%hr-vertical {
-  display: inline-block;
+@mixin separator-vertical {
+  border: 0 solid var(--#{$prefix}outline-variant);
+  border-left-width: $border-width;
+  width: 1px;
   height: $btn-icon-size;
-  border-top-style: none;
-  vertical-align: middle;
 }
 
 @mixin separator {
   :where(hr) {
-    @extend %hr-horizontal;
+    @include separator-horizontal;
   }
 
-  :where(hr[aria-orientation="vertical"], header nav hr) {
-    @extend %hr-vertical;
+  :where(hr[aria-orientation="vertical"], header hr) {
+    @include separator-vertical;
   }
 }
 

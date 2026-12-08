@@ -5,6 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>CS-Styles · Test</title>
     <link rel="stylesheet" href="../dist/cs-styles.css">
+    <style>
+        .h-stack {
+            display: flex;
+            align-items: center;
+            flex-direction: row;
+            justify-content: flex-start;
+            gap: 1rem;
+        }
+
+        .v-stack {
+            display: flex;
+            align-items: flex-start;
+            flex-direction: column;
+            justify-content: flex-start;
+            gap: 1rem;
+        }
+    </style>
     <script>
       // Инициализация темы, до загрузки страницы
       document.documentElement.dataset.theme =
