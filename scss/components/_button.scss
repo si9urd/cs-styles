@@ -225,7 +225,8 @@ $pressed: ":active, [data-pressed], [data-active], [aria-pressed=\"true\"]";
 /////////////////////////////////////////////////
 
 @mixin buttons {
-  :is(button, [type="submit"], [type="reset"], [type="button"], [role="button"]) {
+  :where(button, [type="submit"], [type="reset"], [type="button"], [role="button"]),
+  a[data-btn] {
     // Set base styles
     @extend %button-base;
 
@@ -243,12 +244,12 @@ $pressed: ":active, [data-pressed], [data-active], [aria-pressed=\"true\"]";
 
   // Variants: data-btn is only set on buttons, so no element list; same specificity as the base,
   // later in source, so a variant wins over the base at rest and its own state rules win over base states
-  [data-btn~="outlined"] {
+  :is([data-btn~="outlined"], a[data-btn~="outlined"]) {
     @extend %button-ghost;
     @extend %button-outlined;
   }
 
-  [data-btn~="text"] {
+  :is([data-btn~="text"], a[data-btn~="text"]) {
     @extend %button-ghost;
     @extend %button-text;
   }

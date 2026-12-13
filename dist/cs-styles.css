@@ -280,7 +280,7 @@
 }
 
 @layer components {
-  :is(button, [type="submit"], [type="reset"], [type="button"], [role="button"]) {
+  :where(button, [type="submit"], [type="reset"], [type="button"], [role="button"]), a[data-btn] {
     --btn-height: 2.5rem;
     --btn-padding-start: 1.5rem;
     --btn-padding-end: 1.5rem;
@@ -327,7 +327,7 @@
   }
 
   @media (pointer: coarse) {
-    :is(button, [type="submit"], [type="reset"], [type="button"], [role="button"]):after {
+    :where(button, [type="submit"], [type="reset"], [type="button"], [role="button"]):after, a[data-btn]:after {
       content: "";
       width: max(100%, 3rem);
       height: max(100%, 3rem);
@@ -338,39 +338,39 @@
     }
   }
 
-  :where(:has( > :is(i, img, svg):first-child)):is(button, [type="submit"], [type="reset"], [type="button"], [role="button"]) {
+  :where(:has( > :is(i, img, svg):first-child)):where(button, [type="submit"], [type="reset"], [type="button"], [role="button"]), a[data-btn]:where(:has( > :is(i, img, svg):first-child)) {
     --btn-padding-start: 1rem;
   }
 
   @media (hover: hover) {
-    :hover:not(:where(:disabled, [disabled]:not([disabled="false"]), [aria-disabled="true"])):is(button, [type="submit"], [type="reset"], [type="button"], [role="button"]) {
+    :hover:not(:where(:disabled, [disabled]:not([disabled="false"]), [aria-disabled="true"])):where(button, [type="submit"], [type="reset"], [type="button"], [role="button"]), a[data-btn]:hover:not(:where(:disabled, [disabled]:not([disabled="false"]), [aria-disabled="true"])) {
       --btn-state-layer: var(--btn-layer-hover);
       --btn-elevation: var(--cs-shadow-raised);
     }
   }
 
-  :is([data-hovered], [data-hover]):not(:where(:disabled, [disabled]:not([disabled="false"]), [aria-disabled="true"])):is(button, [type="submit"], [type="reset"], [type="button"], [role="button"]) {
+  :is([data-hovered], [data-hover]):not(:where(:disabled, [disabled]:not([disabled="false"]), [aria-disabled="true"])):where(button, [type="submit"], [type="reset"], [type="button"], [role="button"]), a[data-btn]:is([data-hovered], [data-hover]):not(:where(:disabled, [disabled]:not([disabled="false"]), [aria-disabled="true"])) {
     --btn-state-layer: var(--btn-layer-hover);
     --btn-elevation: var(--cs-shadow-raised);
   }
 
-  :is(:focus-visible, [data-focused], [data-focus]):is(button, [type="submit"], [type="reset"], [type="button"], [role="button"]) {
+  :is(:focus-visible, [data-focused], [data-focus]):where(button, [type="submit"], [type="reset"], [type="button"], [role="button"]), a[data-btn]:is(:focus-visible, [data-focused], [data-focus]) {
     outline: 2px solid var(--cs-primary);
     outline-offset: 1px;
   }
 
-  :is(:active, [data-pressed], [data-active], [aria-pressed="true"]):not(:where(:disabled, [disabled]:not([disabled="false"]), [aria-disabled="true"])):is(button, [type="submit"], [type="reset"], [type="button"], [role="button"]) {
+  :is(:active, [data-pressed], [data-active], [aria-pressed="true"]):not(:where(:disabled, [disabled]:not([disabled="false"]), [aria-disabled="true"])):where(button, [type="submit"], [type="reset"], [type="button"], [role="button"]), a[data-btn]:is(:active, [data-pressed], [data-active], [aria-pressed="true"]):not(:where(:disabled, [disabled]:not([disabled="false"]), [aria-disabled="true"])) {
     --btn-state-layer: var(--btn-layer-press);
     --btn-border-color: color-mix(in srgb, var(--btn-container-color), var(--cs-on-surface) 30%);
     --btn-elevation: none;
   }
 
-  :is([aria-busy="true"], [data-pending]):is(button, [type="submit"], [type="reset"], [type="button"], [role="button"]) {
+  :is([aria-busy="true"], [data-pending]):where(button, [type="submit"], [type="reset"], [type="button"], [role="button"]), a[data-btn]:is([aria-busy="true"], [data-pending]) {
     pointer-events: none;
     --btn-opacity: .9;
   }
 
-  :is(:disabled, [disabled]:not([disabled="false"]), [aria-disabled="true"]):is(button, [type="submit"], [type="reset"], [type="button"], [role="button"]) {
+  :is(:disabled, [disabled]:not([disabled="false"]), [aria-disabled="true"]):where(button, [type="submit"], [type="reset"], [type="button"], [role="button"]), a[data-btn]:is(:disabled, [disabled]:not([disabled="false"]), [aria-disabled="true"]) {
     --btn-state-layer: 0%;
     --btn-background-color: var(--btn-disabled-container);
     --btn-color: color-mix(in srgb, var(--cs-on-surface) 38%, transparent);
@@ -379,28 +379,28 @@
   }
 
   @media (forced-colors: active) {
-    :is(:disabled, [disabled]:not([disabled="false"]), [aria-disabled="true"]):is(button, [type="submit"], [type="reset"], [type="button"], [role="button"]) {
+    :is(:disabled, [disabled]:not([disabled="false"]), [aria-disabled="true"]):where(button, [type="submit"], [type="reset"], [type="button"], [role="button"]), a[data-btn]:is(:disabled, [disabled]:not([disabled="false"]), [aria-disabled="true"]) {
       --btn-border-color: GrayText;
       --btn-color: GrayText;
     }
   }
 
-  :is(button, [type="submit"], [type="reset"], [type="button"], [role="button"]) :is(i, img, svg) {
+  :where(button, [type="submit"], [type="reset"], [type="button"], [role="button"]) :is(i, img, svg), a[data-btn] :is(i, img, svg) {
     width: 1.5rem;
     height: 1.5rem;
     line-height: inherit;
     display: inline-flex;
   }
 
-  [data-btn~="outlined"] {
+  :is([data-btn~="outlined"], a[data-btn~="outlined"]) {
     --btn-border-color: color-mix(in srgb, var(--cs-primary) 80%, transparent);
   }
 
-  [data-btn~="outlined"]:is(:disabled, [disabled]:not([disabled="false"]), [aria-disabled="true"]) {
+  :is(:disabled, [disabled]:not([disabled="false"]), [aria-disabled="true"]):is([data-btn~="outlined"], a[data-btn~="outlined"]) {
     --btn-border-color: color-mix(in srgb, var(--cs-on-surface) 12%, transparent);
   }
 
-  [data-theme-toggle], [data-theme-switcher], [data-btn~="icon"], :is(button, [type="submit"], [type="reset"], [type="button"], [role="button"]):where([aria-label], [aria-labelledby]):where(:empty, :has( > :is(i, img, svg))) {
+  [data-theme-toggle], [data-theme-switcher], [data-btn~="icon"], :where(button, [type="submit"], [type="reset"], [type="button"], [role="button"]):where([aria-label], [aria-labelledby]):where(:empty, :has( > :is(i, img, svg))), a[data-btn]:where([aria-label], [aria-labelledby]):where(:empty, :has( > :is(i, img, svg))) {
     --btn-border-radius: 999px;
     --btn-color: var(--cs-on-surface-variant);
     --btn-container-color: transparent;
@@ -417,17 +417,17 @@
     padding-block: 0;
   }
 
-  [data-theme-toggle]:is(:hover, [data-hovered], [data-hover]), [data-theme-switcher]:is(:hover, [data-hovered], [data-hover]), [data-btn~="icon"]:is(:hover, [data-hovered], [data-hover]), :is(:hover, [data-hovered], [data-hover]):is(button, [type="submit"], [type="reset"], [type="button"], [role="button"]):where([aria-label], [aria-labelledby]):where(:empty, :has( > :is(i, img, svg))) {
+  [data-theme-toggle]:is(:hover, [data-hovered], [data-hover]), [data-theme-switcher]:is(:hover, [data-hovered], [data-hover]), [data-btn~="icon"]:is(:hover, [data-hovered], [data-hover]), :is(:hover, [data-hovered], [data-hover]):where(button, [type="submit"], [type="reset"], [type="button"], [role="button"]):where([aria-label], [aria-labelledby]):where(:empty, :has( > :is(i, img, svg))), a[data-btn]:is(:hover, [data-hovered], [data-hover]):where([aria-label], [aria-labelledby]):where(:empty, :has( > :is(i, img, svg))) {
     --btn-elevation: none;
   }
 
-  [data-theme-toggle] :is(i, img, svg), [data-theme-switcher] :is(i, img, svg), [data-btn~="icon"] :is(i, img, svg), :is(button, [type="submit"], [type="reset"], [type="button"], [role="button"]):where([aria-label], [aria-labelledby]):where(:empty, :has( > :is(i, img, svg))) :is(i, img, svg) {
+  [data-theme-toggle] :is(i, img, svg), [data-theme-switcher] :is(i, img, svg), [data-btn~="icon"] :is(i, img, svg), :where(button, [type="submit"], [type="reset"], [type="button"], [role="button"]):where([aria-label], [aria-labelledby]):where(:empty, :has( > :is(i, img, svg))) :is(i, img, svg), a[data-btn]:where([aria-label], [aria-labelledby]):where(:empty, :has( > :is(i, img, svg))) :is(i, img, svg) {
     width: var(--btn-inner-icon-size);
     height: var(--btn-inner-icon-size);
   }
 
   @container not style(--icon: empty) {
-    [data-theme-toggle] i, [data-theme-switcher] i, [data-btn~="icon"] i, :is(button, [type="submit"], [type="reset"], [type="button"], [role="button"]):where([aria-label], [aria-labelledby]):where(:empty, :has( > :is(i, img, svg))) i {
+    [data-theme-toggle] i, [data-theme-switcher] i, [data-btn~="icon"] i, :where(button, [type="submit"], [type="reset"], [type="button"], [role="button"]):where([aria-label], [aria-labelledby]):where(:empty, :has( > :is(i, img, svg))) i, a[data-btn]:where([aria-label], [aria-labelledby]):where(:empty, :has( > :is(i, img, svg))) i {
       -webkit-mask: var(--icon) center/contain no-repeat;
       mask: var(--icon) center/contain no-repeat;
       background-color: currentColor;
@@ -463,7 +463,17 @@
       display: inline-flex;
     }
 
-    :not(:has(i, img, svg), [data-theme-toggle], [data-theme-switcher]):is(button, [type="submit"], [type="reset"], [type="button"], [role="button"]):where([aria-label], [aria-labelledby]):where(:empty, :has( > :is(i, img, svg))):before {
+    :not(:has(i, img, svg), [data-theme-toggle], [data-theme-switcher]):where(button, [type="submit"], [type="reset"], [type="button"], [role="button"]):where([aria-label], [aria-labelledby]):where(:empty, :has( > :is(i, img, svg))):before {
+      content: "";
+      width: var(--btn-inner-icon-size);
+      height: var(--btn-inner-icon-size);
+      -webkit-mask: var(--icon) center/contain no-repeat;
+      mask: var(--icon) center/contain no-repeat;
+      background-color: currentColor;
+      display: inline-flex;
+    }
+
+    a[data-btn]:not(:has(i, img, svg), [data-theme-toggle], [data-theme-switcher]):where([aria-label], [aria-labelledby]):where(:empty, :has( > :is(i, img, svg))):before {
       content: "";
       width: var(--btn-inner-icon-size);
       height: var(--btn-inner-icon-size);
@@ -474,7 +484,7 @@
     }
   }
 
-  [data-btn~="text"], [data-btn~="outlined"] {
+  :is([data-btn~="text"], a[data-btn~="text"]), :is([data-btn~="outlined"], a[data-btn~="outlined"]) {
     --btn-color: var(--cs-primary);
     --btn-container-color: transparent;
     --btn-disabled-container: transparent;
@@ -482,21 +492,21 @@
     --btn-layer-press: 12%;
   }
 
-  :root[data-theme="dark"] [data-btn~="text"], :root[data-theme="dark"] [data-btn~="outlined"] {
+  :root[data-theme="dark"] :is([data-btn~="text"], a[data-btn~="text"]), :root[data-theme="dark"] :is([data-btn~="outlined"], a[data-btn~="outlined"]) {
     --btn-layer-hover: 24%;
     --btn-layer-press: 36%;
   }
 
-  [data-btn~="text"] {
+  :is([data-btn~="text"], a[data-btn~="text"]) {
     --btn-padding-start: .75rem;
     --btn-padding-end: .75rem;
   }
 
-  [data-btn~="text"]:where(:has( > :is(i, img, svg):first-child)) {
+  :where(:has( > :is(i, img, svg):first-child)):is([data-btn~="text"], a[data-btn~="text"]) {
     --btn-padding-start: .5rem;
   }
 
-  [data-btn~="text"]:is(:hover, [data-hovered], [data-hover]) {
+  :is(:hover, [data-hovered], [data-hover]):is([data-btn~="text"], a[data-btn~="text"]) {
     --btn-elevation: none;
   }
 
