@@ -1,0 +1,27 @@
+@use "../settings" as *;
+
+$border-width: 1px;
+
+@mixin separator-horizontal {
+  border: 0 solid var(--#{$prefix}outline-variant);
+  border-top-width: $border-width;
+  width: 100%;
+  height: 0;
+}
+
+@mixin separator-vertical {
+  border: 0 solid var(--#{$prefix}outline-variant);
+  border-left-width: $border-width;
+  width: 1px;
+  height: $btn-icon-size;
+}
+
+@mixin separator {
+  :where(hr) {
+    @include separator-horizontal;
+  }
+
+  :where(hr[aria-orientation="vertical"], header hr) {
+    @include separator-vertical;
+  }
+}
