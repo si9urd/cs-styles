@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CS-Styles · Theme without JS</title>
+  <link rel="stylesheet" href="../dist/cs-styles.css">
+</head>
+<body>
+<header>
+  <div class="container">
+    <h1>Theme without JS</h1>
+  </div>
+</header>
+
+<main class="container">
+  <section>
+    <h2>Переключатели</h2>
+    <p>Отмеченный контрол с <code>data-theme="dark"</code> включает тёмную тему. Без отмеченных — светлая.</p>
+    <p><label><input type="checkbox" data-theme="dark"> Тёмная тема</label></p>
+    <fieldset>
+      <legend>Радио</legend>
+      <label><input type="radio" name="theme" checked> Светлая</label>
+      <label><input type="radio" name="theme" data-theme="dark"> Тёмная</label>
+    </fieldset>
+    <p>
+      <label>Select
+        <select>
+          <option>Светлая</option>
+          <option data-theme="dark">Тёмная</option>
+        </select>
+      </label>
+    </p>
+  </section>
+
+  <section>
+    <h2>Кнопки темы</h2>
+    <p>Иконки показывают текущую тему.</p>
+    <p>
+      <button data-theme-toggle aria-label="Тема"></button>
+      <button data-theme-switcher aria-label="Тема"></button>
+    </p>
+  </section>
+</main>
+</body>
+</html>
