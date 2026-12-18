@@ -40,7 +40,7 @@ npm i @oleh-ob/cs-styles
 - `dist/cs-styles.css` — читаемая не минифицированная сборка
 - `scss/cs-styles.scss` — исходная SCSS-точка входа для сборки в собственных пайплайнах
 - CSS-переменные вида `--cs-*` — токены темы, размеров и состояния; цвета — 11 ролей палитры (`primary`/`on-primary`, `surface`/`on-surface`, `on-surface-variant`, `outline`, `outline-variant`, `surface-container`, `error`, `warning`, `success`), назначение и значения описаны в [THEME-DESIGN.md](THEME-DESIGN.md); вся палитра выводится в OKLCH из одного `$brand-color`, отдельные роли переопределяются через `$theme-colors: (light: (...), dark: (...))`
-- `data-theme="dark"` — публичный механизм переключения темы; с `$enable-auto-dark: true` без `data-theme` тема следует за ОС (`prefers-color-scheme`), а `data-theme="light"` закрепляет светлую
+- `data-theme="dark"` — публичный механизм переключения темы; с `$enable-auto-dark: true` без `data-theme` тема следует за ОС (`prefers-color-scheme`), а `data-theme="light"` закрепляет светлую; без JS тёмную тему включает отмеченный контрол с `data-theme="dark"` на странице: `<label><input type="checkbox" data-theme="dark"> Тёмная тема</label>` (или радио, `<option>`)
 - семантические элементы HTML и ARIA-атрибуты — основной способ активации стилей
 
 ### Ограничение: цвет иконок в полях

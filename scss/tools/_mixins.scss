@@ -64,10 +64,13 @@
   }
 }
 
-/// Dark theme, used on :root: `data-theme="dark"`, or the OS preference with $enable-auto-dark
-/// while the root has no data-theme. Place after the light rules: same specificity, later wins.
+// Dark root: `data-theme="dark"` on it, or a checked control inside with it (checkbox, radio, option), no JS
+$-dark: ':is([data-theme="dark"], :has([data-theme="dark"]:checked))';
+
+/// Dark theme, used on :root: see `$-dark`, or the OS preference with $enable-auto-dark
+/// while the root has no data-theme. Place after the light rules: dark is more specific.
 @mixin dark {
-  &[data-theme="dark"] {
+  &#{$-dark} {
     @content;
   }
 
@@ -82,7 +85,7 @@
 
 /// Rule scoped to a dark root, see `dark`.
 @mixin in-dark {
-  :root[data-theme="dark"] & {
+  :root#{$-dark} & {
     @content;
   }
 
