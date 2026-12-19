@@ -57,7 +57,7 @@
     --cs-icon-view-cards-detailed: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath transform='rotate(90 480 -480)' d='M200-520q-33 0-56.5-23.5T120-600v-160q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v160q0 33-23.5 56.5T760-520H200Zm0-80h560v-160H200v160Zm0 480q-33 0-56.5-23.5T120-200v-160q0-33 23.5-56.5T200-440h560q33 0 56.5 23.5T840-360v160q0 33-23.5 56.5T760-120H200Zm0-80h560v-160H200v160Z'/%3E%3C/svg%3E");
     --cs-icon-view-rows: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M280-600v-80h560v80H280Zm0 160v-80h560v80H280Zm0 160v-80h560v80H280ZM160-600q-17 0-28.5-11.5T120-640q0-17 11.5-28.5T160-680q17 0 28.5 11.5T200-640q0 17-11.5 28.5T160-600Zm0 160q-17 0-28.5-11.5T120-480q0-17 11.5-28.5T160-520q17 0 28.5 11.5T200-480q0 17-11.5 28.5T160-440Zm0 160q-17 0-28.5-11.5T120-320q0-17 11.5-28.5T160-360q17 0 28.5 11.5T200-320q0 17-11.5 28.5T160-280Z'/%3E%3C/svg%3E");
     --cs-icon-github: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 496 512'%3E%3Cpath d='M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z'/%3E%3C/svg%3E");
-    --cs-icon-books: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='20 2 461 461' fill='none' stroke='currentColor' stroke-width='22' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M42 98 248 48l190 46c36 10 36 56 0 64L236 168z' fill='currentColor'/%3E%3Cpath d='M76 158 36 180l200 68 202-54c36-10 36-56 0-46M76 242 36 264l200 68 202-54c36-10 36-56 0-46M76 326 36 348l200 68 202-54c36-10 36-56 0-46'/%3E%3Cpath d='M318 192l38-12 52 96-14 12-12-14-10 22z' fill='currentColor' stroke-width='10'/%3E%3C/svg%3E");
+    --cs-icon-books: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -68 601 601' fill='none' stroke='currentColor' stroke-width='22' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M42 98 248 48l190 46c36 10 36 56 0 64L236 168z' fill='currentColor'/%3E%3Cpath d='M76 158 36 180l200 68 202-54c36-10 36-56 0-46M76 242 36 264l200 68 202-54c36-10 36-56 0-46M76 326 36 348l200 68 202-54c36-10 36-56 0-46'/%3E%3Cpath d='M318 192l38-12 52 96-14 12-12-14-10 22z' fill='currentColor' stroke-width='10'/%3E%3C/svg%3E");
     --cs-icon-dots-spinner: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E\3 c style%3Ecircle%7Banimation:a .8s linear infinite%7D.b%7Banimation-delay:-.65s%7D.c%7Banimation-delay:-.5s%7D@keyframes a%7B93.75%25,to%7Br:3px%7D46.875%25%7Br:.2px%7D%7D@media (prefers-reduced-motion:reduce)%7B*%7Banimation:none!important%7D%7D\3 c /style%3E%3Ccircle cx='4' cy='12' r='3'/%3E%3Ccircle class='b' cx='12' cy='12' r='3'/%3E%3Ccircle class='c' cx='20' cy='12' r='3'/%3E%3C/svg%3E");
     --cs-icon-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23181F3C' stroke-width='1.5' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E");
     --cs-icon-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23181F3C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
@@ -1335,10 +1335,11 @@
   }
 
   [role="toolbar"] {
+    --toolbar-radius: .5rem;
     --toolbar-height: calc(2.5rem + 1px);
     --cs-gap: 0;
     border: 1px solid var(--cs-outline-variant);
-    border-radius: .5rem;
+    border-radius: var(--toolbar-radius);
     width: fit-content;
     display: inline-flex;
   }
@@ -1361,19 +1362,19 @@
   }
 
   [role="toolbar"] > :first-child, [role="toolbar"] > li:first-child > * {
-    border-start-start-radius: calc(.5rem - 1px);
+    border-start-start-radius: calc(var(--toolbar-radius) - 1px);
   }
 
   [role="toolbar"] > :last-child, [role="toolbar"] > li:last-child > * {
-    border-end-end-radius: calc(.5rem - 1px);
+    border-end-end-radius: calc(var(--toolbar-radius) - 1px);
   }
 
   [role="toolbar"]:not([aria-orientation="vertical"]) > :first-child, [role="toolbar"]:not([aria-orientation="vertical"]) > li:first-child > *, [role="toolbar"][aria-orientation="vertical"] > :last-child, [role="toolbar"][aria-orientation="vertical"] > li:last-child > * {
-    border-end-start-radius: calc(.5rem - 1px);
+    border-end-start-radius: calc(var(--toolbar-radius) - 1px);
   }
 
   [role="toolbar"]:not([aria-orientation="vertical"]) > :last-child, [role="toolbar"]:not([aria-orientation="vertical"]) > li:last-child > *, [role="toolbar"][aria-orientation="vertical"] > :first-child, [role="toolbar"][aria-orientation="vertical"] > li:first-child > * {
-    border-start-end-radius: calc(.5rem - 1px);
+    border-start-end-radius: calc(var(--toolbar-radius) - 1px);
   }
 
   [role="toolbar"] :is(input, select):not(:is([data-btn], button, [role="button"])) {

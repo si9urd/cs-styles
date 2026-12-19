@@ -1,16 +1,17 @@
 @use "../settings" as *;
 
 @mixin toolbar {
-  // Concentric with the container: its radius minus the border the items sit inside
-  $inner-radius: calc(#{$border-radius} - #{$border-width});
+  // Concentric with the container: its radius (--toolbar-radius) minus the border the items sit inside
+  $inner-radius: calc(var(--toolbar-radius) - #{$border-width});
 
+  --toolbar-radius: #{$border-radius};
   --toolbar-height: calc(#{$btn-height} + #{$border-width});
   --#{$prefix}gap: 0;
 
   display: inline-flex;
   width: fit-content;
   border: $border-width solid var(--#{$prefix}outline-variant);
-  border-radius: $border-radius;
+  border-radius: var(--toolbar-radius);
 
   &[aria-orientation="vertical"] {
     flex-direction: column;
