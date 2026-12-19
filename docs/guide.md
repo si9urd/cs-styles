@@ -97,7 +97,6 @@ button { --btn-border-radius: 0; }  /* сработает, хотя у библ�
 - **Таблицы.** `border-collapse: collapse`, `th` наследует выравнивание.
 - **Разделитель.** `<hr>` — линия цвета `outline-variant`. Вертикальный: `<hr aria-orientation="vertical">`; внутри `<header>` все `hr` вертикальные.
 - **Курсоры.** `not-allowed` у отключённых элементов, `progress` у занятых (`aria-busy="true"`).
-- **Корень приложения.** `#app` и `#root` получают `isolation: isolate`, чтобы `z-index` внутри приложения не протекал наружу.
 
 ## Раскладка
 
@@ -547,11 +546,10 @@ document.querySelectorAll('[data-theme-toggle], [data-theme-switcher]')
 
 ### Дополнительный набор
 
-`settings/_icons-extra.scss`: `add`, `minus`, `view-cards`, `view-cards-detailed`, `view-rows`, `edit`, `trash`, `github`, `dots-spinner`. В CSS не входят, подключаются при сборке:
+`settings/_icons-extra.scss`: `add`, `minus`, `view-cards`, `view-cards-detailed`, `view-rows`, `edit`, `trash`, `github`, `layers`, `dots-spinner`. В CSS не входят, подключаются при сборке:
 
 ```scss
-@use "@oleh-ob/cs-styles/scss/settings/icons-extra";
-@use "@oleh-ob/cs-styles/scss" with ($icons: icons-extra.$icon-set);
+@use "@oleh-ob/cs-styles/scss" with ($enable-extra-icons: true);
 ```
 
 Своя иконка добавляется в ту же карту (`имя: "<svg …>"`), значение `false` удаляет встроенную. Отключить все иконки: `$enable-icons: false`.
@@ -635,11 +633,11 @@ document.querySelectorAll('[data-theme-toggle], [data-theme-switcher]')
 | Флаг | По умолчанию | Что включает |
 |---|---|---|
 | `$enable-icons` | `true` | `--cs-icon-*` на `:root` |
+| `$enable-extra-icons` | `false` | набор из `settings/_icons-extra.scss` |
 | `$enable-forms` | `true` | поля, select, checkbox/radio/switch, range, раскладку формы |
 | `$enable-menu` | `true` | меню и кнопку меню |
 | `$enable-autofill-fix` | `false` (`true` в `dist`) | цвета темы у автозаполненных полей |
 | `$enable-auto-dark` | `false` | тёмная тема по настройке ОС |
-| `$enable-landmarks` | `true` | изоляцию `#app` / `#root` |
 | `$enable-ripple` | `false` | волну при нажатии на кнопки |
 
 ### Основные токены

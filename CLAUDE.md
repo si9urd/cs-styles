@@ -29,7 +29,7 @@ Entry point is `scss/cs-styles.scss`. The structure is ITCSS: each directory und
 - `settings/` — config flags and design tokens (all `!default`), including the color palette `$theme-colors`; no CSS output
 - `tools/` — functions, mixins, icon mixins; no CSS output
 - `tokens/` — `--cs-*` custom properties on `:root`: base tokens, theme colors, shadows (`raised`, `overlay`), icons
-- `generic/` — reset, app-root isolation
+- `generic/` — reset
 - `elements/` — bare HTML elements and ARIA attributes: document, typography, aria, table, hr
 - `objects/` — undecorated layout: container, layout
 - `components/` — buttons, forms, inputs, menus, card, header, logo, scheme toggle, etc.

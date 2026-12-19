@@ -1,0 +1,83 @@
+@use "../settings" as *;
+
+@mixin toolbar {
+  // Concentric with the container: its radius minus the border the items sit inside
+  $inner-radius: calc(#{$border-radius} - #{$border-width});
+
+  --toolbar-height: calc(#{$btn-height} + #{$border-width});
+  --#{$prefix}gap: 0;
+
+  display: inline-flex;
+  width: fit-content;
+  border: $border-width solid var(--#{$prefix}outline-variant);
+  border-radius: $border-radius;
+
+  &[aria-orientation="vertical"] {
+    flex-direction: column;
+  }
+
+  > *:not(hr) {
+    border-color: transparent;
+  }
+
+  // A popup menu inside keeps its own size and corners; before the corner rules, which win the tie by order
+  :not([role="menu"], [role="menu"] *) {
+    height: var(--toolbar-height);
+    border-radius: 0;
+  }
+
+  &[aria-orientation="vertical"] hr {
+    height: 0;
+  }
+
+  // Outer corners on the end items (in <menu> on the control inside <li>): the shared corner always,
+  // the other one by orientation
+  > :first-child,
+  > li:first-child > * {
+    border-start-start-radius: $inner-radius;
+  }
+
+  > :last-child,
+  > li:last-child > * {
+    border-end-end-radius: $inner-radius;
+  }
+
+  &:not([aria-orientation="vertical"]) > :first-child,
+  &:not([aria-orientation="vertical"]) > li:first-child > *,
+  &[aria-orientation="vertical"] > :last-child,
+  &[aria-orientation="vertical"] > li:last-child > * {
+    border-end-start-radius: $inner-radius;
+  }
+
+  &:not([aria-orientation="vertical"]) > :last-child,
+  &:not([aria-orientation="vertical"]) > li:last-child > *,
+  &[aria-orientation="vertical"] > :first-child,
+  &[aria-orientation="vertical"] > li:first-child > * {
+    border-start-end-radius: $inner-radius;
+  }
+
+  // Fields keep their own width instead of the global 100%, which would squeeze the buttons;
+  // the icon offset is computed for the global input height, so center it at the toolbar height
+  :is(input, select):not(:is([data-btn], button, [role="button"])) {
+    width: auto;
+    background-position-y: center;
+  }
+
+  // Touch screens: 64px
+  @media (pointer: coarse) {
+    --toolbar-height: 4rem;
+  }
+
+  // Icon buttons are square at the toolbar height
+  [data-btn~="icon"] {
+    --btn-inner-icon-size: calc(#{$btn-icon-size} / 1.2);
+    // Equal side padding: icon + padding + border add up to the button size, wider content grows a rectangle
+    --btn-padding-start: calc((var(--toolbar-height) - var(--btn-inner-icon-size)) / 2 - #{$border-width});
+
+    max-width: var(--toolbar-height);
+
+    @media (pointer: coarse) {
+      --btn-inner-icon-size: #{$btn-icon-size};
+    }
+  }
+}

@@ -38,8 +38,7 @@ A deliberate hybrid, not one canonical method:
   stay unwrapped: they are not motion (WCAG 2.3.3) and feedback shouldn't snap.
 - **No utility classes.** Spacing, layout and depth come from element semantics and local custom
   properties (`--gap`, `--cs-elevation-*`); replacements are listed in `DESIGN.md`.
-- **Feature flags over a monolith:** `$enable-icons`, `$enable-forms`,
-  `$enable-landmarks`.
+- **Feature flags over a monolith:** `$enable-icons`, `$enable-forms`.
 
 ## SCSS
 

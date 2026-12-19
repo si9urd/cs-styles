@@ -2,6 +2,7 @@
 @use "sass:map" as map;
 @use "sass:math";
 @use "icons" as builtin;
+@use "icons-extra" as extra;
 
 ////////////////////////////////////////////////////////////////////////////////
 /// Variables
@@ -15,9 +16,16 @@ $prefix: "cs-" !default;
 // Enable svg icons
 $enable-icons: true !default;
 
+// Add the opt-in set from `_icons-extra.scss`
+$enable-extra-icons: false !default;
+
 // SVG icons: name => markup painted with `currentColor`.
 // User entries add or replace built-ins, `false` (or `null`) removes one.
 $icons: () !default;
+
+@if $enable-extra-icons {
+  $icons: map.merge(extra.$icon-set, $icons);
+}
 $icons: map.merge(builtin.$icon-set, $icons);
 
 // Enable form`s controls
@@ -32,9 +40,6 @@ $enable-autofill-fix: false !default;
 // Follow the OS dark scheme while the root has no `data-theme`;
 // `data-theme="light"` then pins light
 $enable-auto-dark: false !default;
-
-// Enable landmarks
-$enable-landmarks: true !default;
 
 ////////////////////////////////////////////////////////////////////////////////
 
