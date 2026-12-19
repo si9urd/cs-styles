@@ -36,6 +36,8 @@
     // Plain inline so long links wrap with the prose; flex only to line up an icon
     &:has(> :is(#{$icon-elements})) {
       display: inline-flex;
+      align-items: center;
+      gap: var(--gap, .5em);
     }
 
     @include focus-visible {

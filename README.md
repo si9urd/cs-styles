@@ -14,7 +14,7 @@ CS-Styles — CSS-библиотека для семантической HTML-р
 - цветовые темы и токены
 - компоненты форм, кнопок и навигационных элементов
 
-**[Демо](https://si9urd.github.io/cs-styles-demo/)**
+**[Демо](https://si9urd.github.io/cs-styles-demo/)** · **[Документация](docs/guide.md)**
 
 ## Установка
 

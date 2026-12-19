@@ -6,7 +6,7 @@
 // Headless UI states
 $hovered: "[data-hovered], [data-hover]";
 $focused: "[data-focused], [data-focus]";
-$pressed: ":active, [data-pressed], [data-active], [aria-pressed=\"true\"]";
+$pressed: ":active, [data-pressed], [data-active]";
 
 // region button-base
 
@@ -110,6 +110,13 @@ $pressed: ":active, [data-pressed], [data-active], [aria-pressed=\"true\"]";
     height: $btn-icon-size;
     line-height: inherit;
   }
+
+  // Empty <i> without a class only: icon fonts (Font Awesome etc.) keep their glyph.
+  // --icon set on the <i> itself or inherited from the button
+  i:empty:not([class]) {
+    background-color: currentcolor;
+    mask: var(--icon) center / contain no-repeat;
+  }
 }
 
 // endregion button-base
@@ -153,11 +160,6 @@ $pressed: ":active, [data-pressed], [data-active], [aria-pressed=\"true\"]";
 
   // if set --icon apply it
   @container not style(--icon: empty) {
-    i {
-      background-color: currentcolor;
-      mask: var(--icon) center / contain no-repeat;
-    }
-
     // Theme toggles draw their own ::before: WebKit can misjudge the query on first render
     &:not(:has(#{$icon-elements}), [data-theme-toggle], [data-theme-switcher]) {
       &::before {
@@ -266,6 +268,13 @@ $pressed: ":active, [data-pressed], [data-active], [aria-pressed=\"true\"]";
   [data-theme-switcher],
   [data-btn~="icon"] {
     @extend %button-icon;
+  }
+
+  // Toggle on: tonal primary in every variant; after the variants and a[data-btn] so it wins over their rest look.
+  // Border is left to the variant: outlined keeps its outline, the rest follow the background
+  :is([aria-pressed="true"], a[aria-pressed="true"]):not(:where(#{$disabled})) {
+    --btn-color: var(--#{$prefix}primary);
+    --btn-container-color: color-mix(in srgb, var(--#{$prefix}primary) 16%, transparent);
   }
 
   // Own rule, no @extend: a pseudo-element can't join the button list, every base rule would be duplicated
