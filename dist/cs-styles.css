@@ -1336,7 +1336,8 @@
 
   [role="toolbar"] {
     --toolbar-radius: .5rem;
-    --toolbar-height: calc(2.5rem + 2 * 1px);
+    --toolbar-inner-height: 2.5rem;
+    --toolbar-height: calc(var(--toolbar-inner-height) + 2 * 1px);
     --cs-gap: 0;
     width: fit-content;
     height: var(--toolbar-height);
@@ -1359,7 +1360,7 @@
   }
 
   [role="toolbar"] :not([role="menu"], [role="menu"] *) {
-    height: var(--toolbar-height);
+    height: var(--toolbar-inner-height);
     border-radius: 0;
   }
 
@@ -1388,25 +1389,13 @@
     width: auto;
   }
 
-  @media (pointer: coarse) {
-    [role="toolbar"] {
-      --toolbar-height: calc(4rem + 1px);
-    }
-  }
-
   [role="toolbar"] [data-btn~="icon"] {
     --btn-inner-icon-size: calc(1.5rem / 1.2);
     --btn-padding-start: calc((var(--toolbar-height) - var(--btn-inner-icon-size)) / 2 - 1px);
     --btn-padding-end: var(--btn-padding-start);
     width: calc(2.5rem + 2px);
     min-width: calc(2.5rem + 2px);
-    height: 2.5rem;
-  }
-
-  @media (pointer: coarse) {
-    [role="toolbar"] [data-btn~="icon"] {
-      --btn-inner-icon-size: 1.5rem;
-    }
+    height: var(--toolbar-inner-height);
   }
 
   [role="toolbar"][aria-orientation="vertical"] li [data-btn~="icon"] {

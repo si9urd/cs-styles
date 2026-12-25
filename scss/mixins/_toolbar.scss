@@ -5,7 +5,8 @@
   $inner-radius: calc(var(--toolbar-radius) - #{$border-width});
 
   --toolbar-radius: #{$toolbar-radius};
-  --toolbar-height: calc(#{$btn-height} + 2 * #{$border-width});
+  --toolbar-inner-height: #{$btn-height};
+  --toolbar-height: calc(var(--toolbar-inner-height) + 2 * #{$border-width});
   --#{$prefix}gap: 0;
 
   display: inline-flex;
@@ -29,7 +30,7 @@
 
   // A popup menu inside keeps its own size and corners; before the corner rules, which win the tie by order
   :not([role="menu"], [role="menu"] *) {
-    height: var(--toolbar-height);
+    height: var(--toolbar-inner-height);
     border-radius: $inner-el-radius;
   }
 
@@ -65,9 +66,9 @@
   }
 
   // Touch screens: 64px
-  @media (pointer: coarse) {
-    --toolbar-height: calc(4rem + #{$border-width});
-  }
+  //@media (pointer: coarse) {
+  //  --toolbar-height: calc(4rem + #{$border-width});
+  //}
 
   // Icon buttons are square at the toolbar height
   [data-btn~="icon"] {
@@ -80,11 +81,11 @@
 
     width: $width;
     min-width: $width;
-    height: $btn-height;
+    height: var(--toolbar-inner-height);
 
-    @media (pointer: coarse) {
-      --btn-inner-icon-size: #{$btn-icon-size};
-    }
+    //@media (pointer: coarse) {
+    //  --btn-inner-icon-size: #{$btn-icon-size};
+    //}
   }
 
   &[aria-orientation="vertical"] li:has([data-btn~="icon"]),
