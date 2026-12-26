@@ -1,0 +1,104 @@
+.highlight {
+  --hl-border: 30%;
+  --hl-ring: 0;
+  --hl-level: 4%;
+  --hl-state: 0%;
+  border: 1px solid color-mix(in srgb, var(--cs-primary) var(--hl-border), transparent);
+  border-radius: var(--cs-border-radius);
+  box-shadow: inset 0 0 0 var(--hl-ring) var(--cs-primary), inset 0 0 0 100vmax color-mix(in srgb, var(--cs-primary) calc(var(--hl-level) + var(--hl-state)), transparent);
+  transition: var(--cs-transition);
+  transition-property: border-color, box-shadow, outline-color;
+}
+@media (hover: hover) {
+  .highlight:hover:not(:where(:disabled, [disabled]:not([disabled=false]), [aria-disabled=true], :has(> input:disabled))) {
+    --hl-border: 70%;
+    --hl-state: 8%;
+  }
+}
+.highlight:is(:focus-visible, [data-focused], [data-hovered], :has(> input:focus-visible)) {
+  --hl-border: 70%;
+  --hl-state: 8%;
+}
+.highlight:is(:focus-visible, [data-focused]) {
+  outline: 2px solid var(--cs-primary);
+  outline-offset: 2px;
+}
+.highlight:active:not(:where(:disabled, [disabled]:not([disabled=false]), [aria-disabled=true], :has(> input:disabled))) {
+  --hl-border: 100%;
+  --hl-state: 12%;
+}
+.highlight:is(:checked, :has(> input:checked), [aria-selected=true], [aria-checked=true], [aria-pressed=true], [aria-current]:not([aria-current=false])) {
+  --hl-border: 100%;
+  --hl-ring: 1px;
+  --hl-level: 12%;
+}
+
+.highlight-square {
+  --hl-border: 30%;
+  --hl-ring: 0;
+  --hl-level: 4%;
+  --hl-state: 0%;
+  border: 1px solid color-mix(in srgb, var(--cs-primary) var(--hl-border), transparent);
+  border-radius: 0;
+  box-shadow: inset 0 0 0 var(--hl-ring) var(--cs-primary), inset 0 0 0 100vmax color-mix(in srgb, var(--cs-primary) calc(var(--hl-level) + var(--hl-state)), transparent);
+  transition: var(--cs-transition);
+  transition-property: border-color, box-shadow, outline-color;
+}
+@media (hover: hover) {
+  .highlight-square:hover:not(:where(:disabled, [disabled]:not([disabled=false]), [aria-disabled=true], :has(> input:disabled))) {
+    --hl-border: 70%;
+    --hl-state: 8%;
+  }
+}
+.highlight-square:is(:focus-visible, [data-focused], [data-hovered], :has(> input:focus-visible)) {
+  --hl-border: 70%;
+  --hl-state: 8%;
+}
+.highlight-square:is(:focus-visible, [data-focused]) {
+  outline: 2px solid var(--cs-primary);
+  outline-offset: 2px;
+}
+.highlight-square:active:not(:where(:disabled, [disabled]:not([disabled=false]), [aria-disabled=true], :has(> input:disabled))) {
+  --hl-border: 100%;
+  --hl-state: 12%;
+}
+.highlight-square:is(:checked, :has(> input:checked), [aria-selected=true], [aria-checked=true], [aria-pressed=true], [aria-current]:not([aria-current=false])) {
+  --hl-border: 100%;
+  --hl-ring: 1px;
+  --hl-level: 12%;
+}
+
+.highlight-pill {
+  --hl-border: 30%;
+  --hl-ring: 0;
+  --hl-level: 4%;
+  --hl-state: 0%;
+  border: 1px solid color-mix(in srgb, var(--cs-primary) var(--hl-border), transparent);
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 var(--hl-ring) var(--cs-primary), inset 0 0 0 100vmax color-mix(in srgb, var(--cs-primary) calc(var(--hl-level) + var(--hl-state)), transparent);
+  transition: var(--cs-transition);
+  transition-property: border-color, box-shadow, outline-color;
+}
+@media (hover: hover) {
+  .highlight-pill:hover:not(:where(:disabled, [disabled]:not([disabled=false]), [aria-disabled=true], :has(> input:disabled))) {
+    --hl-border: 70%;
+    --hl-state: 8%;
+  }
+}
+.highlight-pill:is(:focus-visible, [data-focused], [data-hovered], :has(> input:focus-visible)) {
+  --hl-border: 70%;
+  --hl-state: 8%;
+}
+.highlight-pill:is(:focus-visible, [data-focused]) {
+  outline: 2px solid var(--cs-primary);
+  outline-offset: 2px;
+}
+.highlight-pill:active:not(:where(:disabled, [disabled]:not([disabled=false]), [aria-disabled=true], :has(> input:disabled))) {
+  --hl-border: 100%;
+  --hl-state: 12%;
+}
+.highlight-pill:is(:checked, :has(> input:checked), [aria-selected=true], [aria-checked=true], [aria-pressed=true], [aria-current]:not([aria-current=false])) {
+  --hl-border: 100%;
+  --hl-ring: 1px;
+  --hl-level: 12%;
+}

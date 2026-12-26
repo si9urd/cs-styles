@@ -1,0 +1,16 @@
+// Test styles for highlight.html, rebuild after changing the mixin:
+// npx sass --no-source-map tests/highlight.scss tests/highlight.css
+@use "../scss/settings" as *;
+@use "../scss/mixins/highlight" as *;
+
+.highlight {
+  @include highlight;
+}
+
+.highlight-square {
+  @include highlight(0);
+}
+
+.highlight-pill {
+  @include highlight($border-radius-pill);
+}

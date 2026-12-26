@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CS-Styles · Test · highlight</title>
+    <link rel="stylesheet" href="../dist/cs-styles.css">
+    <!-- Сборка: npx sass --no-source-map tests/highlight.scss tests/highlight.css -->
+    <link rel="stylesheet" href="highlight.css">
+    <style>
+        main > section {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1rem;
+            margin-block: 2rem;
+        }
+
+        main > section > h2 {
+            flex-basis: 100%;
+            margin: 0;
+        }
+
+        /* Отступы, чтобы рамка не прилипала к тексту */
+        .pad {
+            margin: 0;
+            padding: .5rem 1rem;
+        }
+    </style>
+    <script>
+      // Инициализация темы, до загрузки страницы
+      document.documentElement.dataset.theme =
+        localStorage.getItem('theme') ??
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+    </script>
+</head>
+<body>
+<header>
+    <nav>
+        <button data-theme-toggle="" aria-label="Тема"></button>
+    </nav>
+</header>
+<main class="container">
+    <h1>Миксин highlight</h1>
+    <p>Наведите, нажмите, пройдите по странице клавишей Tab. Элементы с пометкой «клик» переключают выбранное состояние.</p>
+
+    <section>
+        <h2>Состояния</h2>
+        <div class="highlight pad">Покой</div>
+        <div class="highlight pad" data-hovered>Наведение</div>
+        <div class="highlight pad" data-focused>Фокус</div>
+        <div class="highlight pad" aria-current="true">Выбран</div>
+        <div class="highlight pad" aria-current="true" data-hovered>Выбран + наведение</div>
+        <div class="highlight pad" aria-current="true" data-focused>Выбран + фокус</div>
+        <div class="highlight pad" aria-disabled="true">Отключён</div>
+    </section>
+
+    <section>
+        <h2>Скругление и свой фон</h2>
+        <div class="highlight pad">По умолчанию</div>
+        <div class="highlight-square pad">highlight(0)</div>
+        <div class="highlight-pill pad">highlight(pill)</div>
+        <div class="highlight pad" style="background: #fd8; color: #222">Свой фон</div>
+        <div class="highlight pad" style="background: linear-gradient(90deg, #fd8, #8df); color: #222">Градиент</div>
+        <div class="highlight pad" style="background: var(--cs-surface-container)">surface-container</div>
+    </section>
+
+    <section>
+        <h2>Выбор: aria-*</h2>
+        <button class="highlight" data-btn="outlined" aria-pressed="false">aria-pressed, клик</button>
+        <div class="highlight pad" role="checkbox" aria-checked="false" tabindex="0">aria-checked, клик</div>
+        <div role="listbox" aria-label="Варианты">
+            <div class="highlight pad" role="option" aria-selected="false" tabindex="0">aria-selected, клик</div>
+        </div>
+        <a class="highlight pad" href="#current" aria-current="false">aria-current, клик</a>
+    </section>
+
+    <section>
+        <h2>Кнопки и ссылки</h2>
+        <button class="highlight">button</button>
+        <button class="highlight" data-btn="outlined">outlined</button>
+        <button class="highlight" data-btn="text">text</button>
+        <button class="highlight" data-btn="pill">pill</button>
+        <button class="highlight" disabled>disabled</button>
+        <input class="highlight" type="button" value="input button">
+        <input class="highlight" type="submit" value="input submit">
+        <input class="highlight" type="reset" value="input reset">
+        <a class="highlight pad" href="#link">a</a>
+        <a class="highlight" data-btn href="#link">a[data-btn]</a>
+    </section>
+
+    <section>
+        <h2>Обёртка label</h2>
+        <label class="highlight pad"><input type="checkbox"> checkbox</label>
+        <label class="highlight pad"><input type="checkbox" checked> checkbox, выбран</label>
+        <label class="highlight pad"><input type="checkbox" role="switch"> switch</label>
+        <label class="highlight pad"><input type="radio" name="wrapped" checked> radio 1</label>
+        <label class="highlight pad"><input type="radio" name="wrapped"> radio 2</label>
+        <label class="highlight pad"><input type="checkbox" disabled> disabled</label>
+    </section>
+
+    <section>
+        <h2>Поля формы</h2>
+        <input class="highlight" type="text" placeholder="text" aria-label="text">
+        <input class="highlight" type="search" placeholder="search" aria-label="search">
+        <input class="highlight" type="email" placeholder="email" aria-label="email">
+        <input class="highlight" type="password" placeholder="password" aria-label="password">
+        <input class="highlight" type="number" placeholder="number" aria-label="number">
+        <input class="highlight" type="date" aria-label="date">
+        <input class="highlight" type="time" aria-label="time">
+        <input class="highlight" type="color" aria-label="color">
+        <input class="highlight" type="file" aria-label="file">
+        <input class="highlight" type="range" aria-label="range">
+        <input class="highlight" type="checkbox" aria-label="checkbox">
+        <input class="highlight" type="checkbox" role="switch" aria-label="switch">
+        <input class="highlight" type="radio" aria-label="radio">
+        <input class="highlight" type="text" value="disabled" aria-label="disabled" disabled>
+        <select class="highlight" aria-label="select">
+            <option>select 1</option>
+            <option>select 2</option>
+        </select>
+        <textarea class="highlight" placeholder="textarea" aria-label="textarea"></textarea>
+        <fieldset class="highlight pad">
+            <legend>fieldset</legend>
+            Содержимое
+        </fieldset>
+        <output class="highlight pad">output</output>
+        <progress class="highlight" value="40" max="100" aria-label="progress"></progress>
+        <meter class="highlight" value=".6" aria-label="meter"></meter>
+    </section>
+
+    <section>
+        <h2>Текст</h2>
+        <h3 class="highlight pad">h3</h3>
+        <h4 class="highlight pad">h4</h4>
+        <h5 class="highlight pad">h5</h5>
+        <h6 class="highlight pad">h6</h6>
+        <p class="highlight pad">p</p>
+        <blockquote class="highlight pad">blockquote</blockquote>
+        <pre class="highlight pad">pre</pre>
+        <address class="highlight pad">address</address>
+        <p>
+            Строчные:
+            <span class="highlight">span</span>
+            <strong class="highlight">strong</strong>
+            <em class="highlight">em</em>
+            <small class="highlight">small</small>
+            <code class="highlight">code</code>
+            <kbd class="highlight">kbd</kbd>
+            <mark class="highlight">mark</mark>
+            <abbr class="highlight" title="Аббревиатура">abbr</abbr>
+            <time class="highlight" datetime="2026-12-26">time</time>
+        </p>
+    </section>
+
+    <section>
+        <h2>Блоки и списки</h2>
+        <article class="highlight pad">article</article>
+        <section class="highlight pad">section</section>
+        <aside class="highlight pad">aside</aside>
+        <nav class="highlight pad" aria-label="Пример">nav</nav>
+        <details class="highlight pad">
+            <summary>details</summary>
+            Содержимое
+        </details>
+        <details>
+            <summary class="highlight pad">summary</summary>
+            Содержимое
+        </details>
+        <ul class="highlight">
+            <li>ul</li>
+        </ul>
+        <ol>
+            <li class="highlight pad">li</li>
+            <li class="highlight pad" aria-current="true">li, выбран</li>
+        </ol>
+        <dl>
+            <dt class="highlight pad">dt</dt>
+            <dd class="highlight pad">dd</dd>
+        </dl>
+    </section>
+
+    <section>
+        <h2>Медиа</h2>
+        <figure class="highlight pad">
+            figure
+            <figcaption>figcaption</figcaption>
+        </figure>
+        <img class="highlight" width="96" height="64" alt="img"
+             src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 64'%3E%3Ccircle cx='48' cy='32' r='24' fill='%238af'/%3E%3C/svg%3E">
+        <svg class="highlight" width="96" height="64" viewBox="0 0 96 64" role="img" aria-label="svg">
+            <circle cx="48" cy="32" r="24" fill="currentColor"/>
+        </svg>
+        <canvas class="highlight" width="96" height="64"></canvas>
+        <video class="highlight" width="160" height="90" controls aria-label="video"></video>
+    </section>
+
+    <section>
+        <h2>Таблица</h2>
+        <table class="highlight-square">
+            <thead>
+            <tr>
+                <th>table</th>
+                <th class="highlight-square">th</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr class="highlight-square">
+                <td>tr</td>
+                <td>ячейка</td>
+            </tr>
+            <tr class="highlight-square" aria-selected="true">
+                <td>tr, выбрана</td>
+                <td>ячейка</td>
+            </tr>
+            <tr>
+                <td class="highlight-square">td</td>
+                <td>ячейка</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+<script src="../js/theme.js"></script>
+<script>
+  document.querySelector('[data-theme-toggle]').addEventListener('click', toggleTheme)
+
+  // Клик или Enter/Пробел переключает выбранное состояние
+  const states = ['aria-pressed', 'aria-checked', 'aria-selected', 'aria-current']
+  const toggle = event => {
+    const name = states.find(state => event.target.hasAttribute(state))
+    if (name) event.target.setAttribute(name, event.target.getAttribute(name) !== 'true')
+  }
+
+  document.addEventListener('click', toggle)
+  document.addEventListener('keydown', event => {
+    // У button и a клавиатура сама вызывает click
+    if (!event.target.matches('[role="checkbox"], [role="option"]') || ![' ', 'Enter'].includes(event.key)) return
+    event.preventDefault()
+    toggle(event)
+  })
+</script>
+</body>
+</html>

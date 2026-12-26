@@ -1,0 +1,51 @@
+@use "../settings" as *;
+@use "../tools" as *;
+
+/// Highlight for any element: a primary border and tint, always visible, stronger with each state.
+/// The tint is own level + state level, so a selected element still reacts to hover and press.
+/// Takes over the element's border and box-shadow. A wrapper (label) follows the input that is its direct child.
+@mixin highlight($radius: var(--#{$prefix}border-radius)) {
+  --hl-border: 30%;
+  --hl-ring: 0;
+  --hl-level: #{$state-hover-soft * .5};
+  --hl-state: 0%;
+
+  border: $border-width solid color-mix(in srgb, var(--#{$prefix}primary) var(--hl-border), transparent);
+  border-radius: $radius;
+  // Inset shadows, not background-color: they lie over the element's own background and still fade
+  box-shadow:
+    inset 0 0 0 var(--hl-ring) var(--#{$prefix}primary),
+    inset 0 0 0 100vmax color-mix(in srgb, var(--#{$prefix}primary) calc(var(--hl-level) + var(--hl-state)), transparent);
+  transition: var(--#{$prefix}transition);
+  transition-property: border-color, box-shadow, outline-color;
+
+  @media (hover: hover) {
+    &:hover:not(:where(#{$disabled}, :has(> input:disabled))) {
+      --hl-border: 70%;
+      --hl-state: #{$state-hover-soft};
+    }
+  }
+
+  // [data-hovered] joins here instead of the `hover` mixin: one rule fewer
+  &:is(:focus-visible, [data-focused], [data-hovered], :has(> input:focus-visible)) {
+    --hl-border: 70%;
+    --hl-state: #{$state-hover-soft};
+  }
+
+  // The element itself only: an input inside a wrapper draws its own ring
+  @include focus-visible {
+    @include focus-ring;
+  }
+
+  &:active:not(:where(#{$disabled}, :has(> input:disabled))) {
+    --hl-border: 100%;
+    --hl-state: #{$state-press-soft};
+  }
+
+  // Selected: the border doubles inward, so it differs from hover by more than color
+  &:is(:checked, :has(> input:checked), [aria-selected="true"], [aria-checked="true"], [aria-pressed="true"], [aria-current]:not([aria-current="false"])) {
+    --hl-border: 100%;
+    --hl-ring: #{$border-width};
+    --hl-level: #{$state-selected};
+  }
+}
